@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mattk311.streetbrawler",
+      "sha256_cert_fingerprints": [
+        "97:1D:3E:0E:42:7B:87:F9:AF:8C:85:96:9C:29:C7:3E:E8:A4:A8:27:4F:93:DB:3F:73:22:B9:83:C9:CA:F9:4C"
+      ]
+    }
+  }
+]
