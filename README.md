@@ -10,3 +10,5 @@ played at https://mattk311.github.io/street-brawler/.
 After the first Play Store upload, add the Play App Signing certificate
 SHA-256 to `.well-known/assetlinks.json` (keep the existing upload-key
 fingerprint) and push to `main`.
+
+The AdSense `ads.txt` for this domain is served at https://mattk311.github.io/ads.txt.
