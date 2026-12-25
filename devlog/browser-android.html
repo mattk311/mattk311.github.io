@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bringing Retro Beat-’Em-Ups to the Browser & Android</title>
+<meta name="description" content="Developer notes on the HTML5 Canvas loop, responsive layout, service workers, Digital Asset Links, and the Android packaging of Street Brawler.">
+<link rel="canonical" href="https://mattk311.github.io/devlog/browser-android.html">
+<meta property="og:title" content="Bringing Retro Beat-’Em-Ups to the Browser & Android">
+<meta property="og:description" content="Developer notes on the HTML5 Canvas loop, responsive layout, service workers, Digital Asset Links, and the Android packaging of Street Brawler.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mattk311.github.io/devlog/browser-android.html">
+<meta property="og:image" content="https://mattk311.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-2660467078967874">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2660467078967874" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="34" height="34" alt=""> Street Brawler Hub</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/devlog.html" aria-current="page">Devlog</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li>
+        <li><a href="/street-brawler/">Play Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Play Ring Brawl</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content">
+
+  <div class="wrap">
+    <p class="breadcrumbs"><a href="/devlog.html">Devlog</a> / Browser & Android</p>
+    <article class="prose">
+      <p class="kicker">Devlog · Engineering</p>
+      <h1>Bringing Retro Beat-’Em-Ups to the Browser &amp; Android</h1>
+      
+      <p class="lede">Street Brawler started as a question with a practical answer: can a River City Ransom-inspired brawler live at a URL, stay readable on a phone, and still ship as an Android app without becoming two different games? The current answer is one Canvas game, hosted on this domain, opened by browsers and by the Android package.</p>
+
+      <h2>The Canvas loop</h2>
+      <p>The game is a single HTML page with a 2D canvas. Sprites, backgrounds, and the HUD are drawn in code. The simulation runs in game units. Rendering maps those units onto pixels so the same fight can scale to a laptop window or a phone screen. The main loop uses <code>requestAnimationFrame</code>. Each frame advances a time accumulator, steps the simulation, then draws. That split keeps movement from racing ahead on a fast display and from stuttering as badly when a frame is late.</p>
+      <p>Pixel art wants nearest-neighbor scaling. The canvas uses crisp image rendering so a punch does not turn into a blur when the window grows. Backgrounds are built per map theme, with a shop front on the maps that have Mo’s Shop. The HUD has to stay large enough to read on a phone, which is why later versions enlarged the HUD and the shop rather than leaving desktop-sized type on a small screen.</p>
+
+      <h2>Responsive layout and two input languages</h2>
+      <p>Desktop play is a keyboard map: arrows or WASD, plus punch, kick, jump, and rage. Touch play is a different layout, not a stretched keyboard. The D-pad is analog-style: direction comes from the touch angle, in eight sectors, with a dead zone. Action buttons sit on the other side. Portrait and landscape both have to work, but landscape is the intended cabinet. The layout code measures the viewport, decides whether touch controls are showing, and places the canvas so the pad does not cover the fight.</p>
+      <p>This is the unglamorous part of a browser brawler. If the canvas is the wrong size, spacing becomes unfair. If the D-pad loses a finger mid-combo, the player blames the game, not the event handler. Touch identifiers are tracked so a thumb on the pad and a thumb on Punch can exist at the same time.</p>
+
+      <h2>Offline cache without caching ads</h2>
+      <p>Each game registers a service worker. The worker caches the game shell so a return visit can start without a network. It deliberately does not cache Google advertising scripts. Those requests must reach the network. If an ad cannot load, the game continues. That rule matters for a title that may show interstitial ads between maps in the browser.</p>
+      <p>Street Brawler and Ring Brawl use separate caches. A Ring Brawl update should not pretend to be a Street Brawler update. Cache names change when a version ships so old files can be dropped.</p>
+
+      <h2>Digital Asset Links and the Android package</h2>
+      <p>The Android package name is <code>io.github.mattk311.streetbrawler</code>. This user site publishes Digital Asset Links at <a href="/.well-known/assetlinks.json">/.well-known/assetlinks.json</a>. That file tells Android that the app is allowed to handle URLs on this domain. The file is small, and it has to stay reachable. A pretty homepage is useless to the app if that JSON disappears.</p>
+      <p>An earlier Android approach used a Trusted Web Activity, which opens the site in Chrome. The current Android project is a WebView registered with the Google Mobile Ads SDK. The reason is advertising, not nostalgia. AdMob’s web-game setup expects a WebView the Mobile Ads SDK can see. A Trusted Web Activity runs in Chrome, so that SDK cannot serve the in-app ads. The game still asks for ads through the same Ad Placement API calls. In a browser those calls stay on AdSense. Inside the app they can be served by AdMob when the ad unit IDs are set.</p>
+      <p><code>app-ads.txt</code> on this domain is the AdMob counterpart to <code>ads.txt</code>. Both files authorize the same publisher ID. They are part of the site even though they are not articles.</p>
+
+      <h2>What “no install” still requires</h2>
+      <p>A URL is a kind of install. The first visit downloads the page, the worker caches it, and the player can come back. The publisher still owes a privacy policy, a way to contact someone, and pages that explain the games. The games can be the product. The hub has to be the publisher content around that product. That is the work this site is doing now.</p>
+      <p>The next engineering note is about mode design: <a href="/devlog/ring-brawl-modes.html">Survival and Normal in Ring Brawl</a>.</p>
+
+    </article>
+  </div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Street Brawler Hub</h2>
+      <p>Original browser arcade games by Matt Kennedy and Techgration LLC. Play in a desktop browser or on Android. Progress stays on your device.</p>
+    </div>
+    <div>
+      <h2>Play</h2>
+      <ul>
+        <li><a href="/street-brawler/">Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Ring Brawl</a></li>
+        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/devlog.html">Devlog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="https://github.com/mattk311/street-brawler">Game source on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© 2026 Matt Kennedy / Techgration LLC. Street Brawler and Ring Brawl are original games inspired by classic beat-’em-ups. Contact: <a href="mailto:matt.kennedy.dev@gmail.com">matt.kennedy.dev@gmail.com</a>.</p>
+  </div>
+</footer>
+<script src="/js/nav.js"></script>
+</body>
+</html>

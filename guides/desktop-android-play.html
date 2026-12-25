@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playing Browser Arcade Games on Desktop & Android</title>
+<meta name="description" content="How to play Street Brawler and Ring Brawl with a keyboard or touch controls, plus fullscreen, PWA install, and local save tips.">
+<link rel="canonical" href="https://mattk311.github.io/guides/desktop-android-play.html">
+<meta property="og:title" content="Playing Browser Arcade Games on Desktop & Android">
+<meta property="og:description" content="How to play Street Brawler and Ring Brawl with a keyboard or touch controls, plus fullscreen, PWA install, and local save tips.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mattk311.github.io/guides/desktop-android-play.html">
+<meta property="og:image" content="https://mattk311.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-2660467078967874">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2660467078967874" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="34" height="34" alt=""> Street Brawler Hub</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li><li><a href="/guides.html" aria-current="page">Guides</a></li><li><a href="/devlog.html">Devlog</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li>
+        <li><a href="/street-brawler/">Play Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Play Ring Brawl</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content">
+
+  <div class="wrap">
+    <p class="breadcrumbs"><a href="/guides.html">Guides</a> / Desktop & Android Play</p>
+    <article class="prose">
+      <p class="kicker">Guide · Devices</p>
+      <h1>Playing Browser Arcade Games on Desktop &amp; Android</h1>
+      
+      <p class="lede">Street Brawler and Ring Brawl are browser games first. You open a URL and play. The same pages also work on Android, either in the browser or through the Street Brawler Android app. This guide covers the practical differences so the device does not get in the way of the fight.</p>
+
+      <h2>Where to open the games</h2>
+      <p>Street Brawler is at <a href="/street-brawler/">https://mattk311.github.io/street-brawler/</a>. Ring Brawl is at <a href="/street-brawler/wrestling/">https://mattk311.github.io/street-brawler/wrestling/</a>. Both are installable progressive web apps. After the first successful load, a service worker can cache the game files so you can keep playing offline. Advertising scripts are not cached; they always come from the network when ads are requested.</p>
+      <p>This hub, the pages you are reading now, is a separate set of articles on the same domain. The Play links leave the hub and open the games.</p>
+
+      <h2>Desktop keyboard play</h2>
+      <p>Use a current desktop browser. Click the game once so it can start audio. Then:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Action</th><th>Keys</th></tr></thead>
+          <tbody>
+            <tr><td>Move</td><td>Arrow keys or WASD</td></tr>
+            <tr><td>Punch</td><td>Z, J, or Enter</td></tr>
+            <tr><td>Kick</td><td>X or K</td></tr>
+            <tr><td>Jump</td><td>C, L, or Space</td></tr>
+            <tr><td>Rage</td><td>V or B</td></tr>
+            <tr><td>Mute</td><td>M</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Double-tap left or right to run. Walk into an enemy to grab. The games call preventDefault on the mapped keys so arrows and Space do not scroll the page while you fight. If a key seems dead, click the canvas again. Browser focus is easy to lose when you alt-tab.</p>
+      <p>A laptop trackpad is a poor substitute for the movement keys. Use the keyboard for play and the pointer only for menus. Fullscreen, using the browser’s fullscreen control, gives the canvas more room and hides distracting tabs. Landscape is the intended shape. A narrow portrait window still works, but the street becomes shorter.</p>
+
+      <h2>Android and other touch screens</h2>
+      <p>On a touch device the games show an analog-style D-pad and four action buttons: Jump, Rage, Punch, and Kick. The D-pad reads the angle of your thumb, with a small dead zone in the center. Once a finger owns the pad, it keeps control even if the thumb drifts. That is deliberate. Thumbs slide during a fight.</p>
+      <p>Hold the phone in landscape. The layout reserves space for the pad and buttons so they do not cover the fighters. If the controls are missing, reload the page. Touch UI appears when the browser reports touch support. You can also add <code>?touch</code> to the game URL if you need to force the on-screen controls on a hybrid device.</p>
+      <p>Use the device’s own fullscreen or “Add to Home screen” option to install the PWA. An installed game opens without the browser chrome and feels closer to an arcade cabinet. The Android app for Street Brawler opens the same web game. Digital Asset Links for that app are published on this domain at <a href="/.well-known/assetlinks.json">/.well-known/assetlinks.json</a>.</p>
+
+      <h2>Saves, mute, and switching devices</h2>
+      <p>Progress is stored in local browser or app storage. Street Brawler and Ring Brawl keep separate save keys, so clearing one game’s data does not have to wipe the other, but clearing all site data for this domain will remove both. Mute is remembered. Leaderboards for Survival stay on the device. There is no publisher account to sync a purse from a laptop to a phone.</p>
+      <p>If you play on two devices, treat them as two cabinets. That is a limitation, and it is also why the games can work offline after the first visit. Nothing about your run has to leave the device for the fight to continue.</p>
+
+      <h2>Performance and common snags</h2>
+      <ul>
+        <li>Close other heavy tabs if the canvas stutters. The games draw with Canvas 2D and pixel scaling.</li>
+        <li>If audio is silent, click or tap once, then check mute. Browsers often block sound until a gesture.</li>
+        <li>If an old version seems stuck, reload. The service worker updates when a new cache name ships.</li>
+        <li>If ads fail to load, the game continues. An ad blocker or an offline session should not trap you on a blank screen.</li>
+        <li>Private browsing may discard local saves when the window closes. Use a normal window if you want progress to last.</li>
+      </ul>
+      <p>When the controls feel natural, the <a href="/guides/street-brawler-beginners.html">beginner’s guide</a> is the next useful page. Device comfort first, then spacing.</p>
+
+    </article>
+  </div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Street Brawler Hub</h2>
+      <p>Original browser arcade games by Matt Kennedy and Techgration LLC. Play in a desktop browser or on Android. Progress stays on your device.</p>
+    </div>
+    <div>
+      <h2>Play</h2>
+      <ul>
+        <li><a href="/street-brawler/">Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Ring Brawl</a></li>
+        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/devlog.html">Devlog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="https://github.com/mattk311/street-brawler">Game source on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© 2026 Matt Kennedy / Techgration LLC. Street Brawler and Ring Brawl are original games inspired by classic beat-’em-ups. Contact: <a href="mailto:matt.kennedy.dev@gmail.com">matt.kennedy.dev@gmail.com</a>.</p>
+  </div>
+</footer>
+<script src="/js/nav.js"></script>
+</body>
+</html>

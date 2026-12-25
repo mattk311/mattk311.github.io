@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Street Brawler and Ring Brawl">
+  <rect width="1200" height="630" fill="#0c0818"/>
+  <rect x="0" y="0" width="1200" height="18" fill="#ff4a3a"/>
+  <rect x="0" y="612" width="1200" height="18" fill="#ffd24a"/>
+  <text x="80" y="180" fill="#ffd24a" font-family="Arial Black, sans-serif" font-size="36">MATT KENNEDY  ·  TECHGRATION LLC</text>
+  <text x="80" y="290" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="72">STREET BRAWLER</text>
+  <text x="80" y="380" fill="#6ee0ff" font-family="Arial Black, sans-serif" font-size="56">&amp; RING BRAWL</text>
+  <text x="80" y="470" fill="#d7cfee" font-family="Segoe UI, sans-serif" font-size="32">Browser arcade brawlers. Play free. No install required.</text>
+</svg>

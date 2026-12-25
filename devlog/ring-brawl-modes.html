@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designing Survival and Normal Modes for Ring Brawl</title>
+<meta name="description" content="How Ring Brawl balances an endless Survival card against a structured ten-fight Normal tournament for the Titan Crown.">
+<link rel="canonical" href="https://mattk311.github.io/devlog/ring-brawl-modes.html">
+<meta property="og:title" content="Designing Survival and Normal Modes for Ring Brawl">
+<meta property="og:description" content="How Ring Brawl balances an endless Survival card against a structured ten-fight Normal tournament for the Titan Crown.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mattk311.github.io/devlog/ring-brawl-modes.html">
+<meta property="og:image" content="https://mattk311.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-2660467078967874">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2660467078967874" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="34" height="34" alt=""> Street Brawler Hub</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/devlog.html" aria-current="page">Devlog</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li>
+        <li><a href="/street-brawler/">Play Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Play Ring Brawl</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content">
+
+  <div class="wrap">
+    <p class="breadcrumbs"><a href="/devlog.html">Devlog</a> / Ring Brawl Modes</p>
+    <article class="prose">
+      <p class="kicker">Devlog · Design</p>
+      <h1>Designing Survival and Normal Modes for Ring Brawl</h1>
+      
+      <p class="lede">Ring Brawl could have been a single endless fight. It is not. The title screen offers Survival and Normal because those two loops answer different moods. One asks how long you can last. The other asks whether you can finish a card and keep a crown.</p>
+
+      <h2>Why the ring needed modes at all</h2>
+      <p>Street Brawler already has a long campaign: seven maps, shops, bosses, and later extras such as Survival waves on the street. Ring Brawl removes the walk between turfs. Without a second structure, the ring would either end too quickly or repeat without a goal. Modes give the same combat two clocks.</p>
+      <p>The shared rules stay shared. Both modes are one-on-one. Both restore the setup between matches. Both use the same fighters, props, and controls. The difference is the card and the cost of losing.</p>
+
+      <h2>Survival as a readable cycle</h2>
+      <p>Survival cycles Street Punk, Frat Boy, and Bruiser. The order is fixed: punk, frat, bruiser, then repeat. Health is restored between matches. The run ends on defeat. That design is easy to explain and hard to exhaust, because the player is always one match away from a type they already know.</p>
+      <p>The cycle also teaches. A Street Punk is a chance to reset. A Frat Boy asks for quicker reactions. A Bruiser asks for patience. If Survival mixed random bosses into that loop, the mode would become a lottery. The current card keeps the lesson stable and lets the player’s own mistakes end the run.</p>
+      <p>On-device boards remember a best Survival result. That is a local high score, not a global ranking. The share button can send a screenshot and a short result line. Those features support the “one more match” loop without inventing an online league.</p>
+
+      <h2>Normal as a ten-fight tournament</h2>
+      <p>Normal is ten fights. The first three are the same gang types, with rising health and pressure. Fights four through ten are the Street Brawler bosses, ending with The Titan. Title matches sit on fights 3, 6, 8, and 10, awarding the Alley Belt, Rumble Belt, Main Event Belt, and Titan Crown.</p>
+      <p>The belts are pacing tools. A ten-fight card can feel like a chore if nothing changes until the last match. A title every few fights gives the player a smaller crown to defend. The HUD labels those matches so the stakes are visible before the first punch.</p>
+      <p>A Normal loss drops the player back three fights and removes the held belt. That is harsher than Survival’s simple game over, and it should be. Survival already ended. Normal is a tournament in progress. The setback says: you were close enough that the card remembers you, and careless enough that the belt does not.</p>
+
+      <h2>Balance between endless and structured</h2>
+      <p>Survival can go long, so it must not demand perfect health management across matches. Restoring health between knockouts keeps the mode about the current opponent. Normal can afford more memory, because the card is short and saved. The device stores the fight number and title rank so a player can leave and return to the tournament.</p>
+      <p>Boss tuning in Normal is closer to a duel than to a street brawl. There is no crowd to throw into a boss. Props in the corners become more important. Armed bosses can still be disarmed. Those details keep the later fights from becoming pure health sponges.</p>
+      <p>The design test is simple. A player who wants a short session can open Survival and stop whenever the run ends. A player who wants a named goal can open Normal and chase the Titan Crown. Neither mode should require the other. Both should still feel like Ring Brawl.</p>
+      <p>The player-facing version of these rules is the <a href="/guides/ring-brawl-modes.html">Ring Brawl mode guide</a>.</p>
+
+    </article>
+  </div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Street Brawler Hub</h2>
+      <p>Original browser arcade games by Matt Kennedy and Techgration LLC. Play in a desktop browser or on Android. Progress stays on your device.</p>
+    </div>
+    <div>
+      <h2>Play</h2>
+      <ul>
+        <li><a href="/street-brawler/">Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Ring Brawl</a></li>
+        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/devlog.html">Devlog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="https://github.com/mattk311/street-brawler">Game source on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© 2026 Matt Kennedy / Techgration LLC. Street Brawler and Ring Brawl are original games inspired by classic beat-’em-ups. Contact: <a href="mailto:matt.kennedy.dev@gmail.com">matt.kennedy.dev@gmail.com</a>.</p>
+  </div>
+</footer>
+<script src="/js/nav.js"></script>
+</body>
+</html>

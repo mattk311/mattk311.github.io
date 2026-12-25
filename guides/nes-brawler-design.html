@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classic NES Brawler Design & Mechanics Breakdown</title>
+<meta name="description" content="What made classic 8-bit and 16-bit beat-’em-ups such as River City Ransom readable, and how those design lessons apply to modern browser arcade games.">
+<link rel="canonical" href="https://mattk311.github.io/guides/nes-brawler-design.html">
+<meta property="og:title" content="Classic NES Brawler Design & Mechanics Breakdown">
+<meta property="og:description" content="What made classic 8-bit and 16-bit beat-’em-ups such as River City Ransom readable, and how those design lessons apply to modern browser arcade games.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mattk311.github.io/guides/nes-brawler-design.html">
+<meta property="og:image" content="https://mattk311.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-2660467078967874">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2660467078967874" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="34" height="34" alt=""> Street Brawler Hub</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li><li><a href="/guides.html" aria-current="page">Guides</a></li><li><a href="/devlog.html">Devlog</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li>
+        <li><a href="/street-brawler/">Play Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Play Ring Brawl</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content">
+
+  <div class="wrap">
+    <p class="breadcrumbs"><a href="/guides.html">Guides</a> / Classic NES Brawler Design</p>
+    <article class="prose">
+      <p class="kicker">Guide · Design</p>
+      <h1>Classic NES Brawler Design &amp; Mechanics Breakdown</h1>
+      
+      <p class="lede">River City Ransom and the other classic console beat-’em-ups were not popular because they had long tutorials. They were popular because a player could look at the screen, understand the danger, and try one more block. This article looks at those design habits and at how they translate to a browser or phone game in 2026.</p>
+      <p>Street Brawler is inspired by that NES lineage, especially the street-and-shop structure people remember from River City Ransom. It is an original game, not a port. The useful question is which old constraints still make a fight readable when the hardware is a laptop or a phone.</p>
+
+      <h2>A small verb set beats a long combo list</h2>
+      <p>Classic brawlers gave you walk, jump, punch, kick, and sometimes grab. Mastery came from timing those few verbs against a crowd, not from memorizing a twenty-input string. That constraint is even more important on the web. A first-time visitor may give the game thirty seconds. If the first fight requires a manual, the tab closes.</p>
+      <p>Street Brawler keeps punch, kick, jump, grab, throw, and rage. Ring Brawl keeps the same verbs. Depth comes from enemy types, weapons, and positioning. A new player can clear Downtown with punch and kick. A returning player can start throwing bodies into bodies. The ceiling is there, but the floor is reachable.</p>
+
+      <h2>Readable enemies and readable space</h2>
+      <p>On an NES screen, sprites were small, so designers used silhouette, color, and wind-up frames to tell you who was dangerous. A slow heavy fighter and a fast light fighter had to look different at a glance. The same rule applies on a modern display. Street Punk, Frat Boy, and Bruiser are not just palette swaps with hidden numbers. They move and hit differently, and the later maps lean harder on the heavier types.</p>
+      <p>Belt-scrolling space is another old lesson. You move left and right, but you also move up and down the street. That second axis is what makes a crowd interesting. If everyone stood on one line, the game would be a timing test. With depth, lining up a punch is a skill. Browser games sometimes flatten this because touch controls are hard. These games keep the lane because the lane is the genre.</p>
+
+      <h2>Shops, money, and a reason to walk forward</h2>
+      <p>River City Ransom made the neighborhood feel like a place because you could earn money, buy food or books, and come back stronger. The shop was not a separate menu disconnected from the fight. It sat on the map. Street Brawler uses the same idea with coins, Mo’s Shop, and a purse that can buy training and extra fighters. The shop gives a short pause between scraps and a reason to pick up what fallen gang members drop.</p>
+      <p>The modern caution is to keep the economy honest. A browser game should not pretend to be a live service with invented player economies. Coins here are local game state. They buy in-game upgrades. They are not a claim about a marketplace or a player count.</p>
+
+      <h2>Bosses as exams, not cutscenes</h2>
+      <p>Classic bosses worked when they tested the skill the stage had been teaching. A weapon boss asked you to respect range. A heavy boss asked you to stop mashing. Street Brawler’s seven map bosses follow that pattern, ending with The Titan. Ring Brawl then reuses those bosses as a one-on-one card, which is a different exam: no crowd to throw, just the weapon and the ring.</p>
+      <p>A boss should telegraph. If the player cannot see the dangerous moment, the loss feels like a coin flip. Armed thugs in these games flash a warning. Gun users show an aim line. Those cues are the modern equivalent of a long NES wind-up animation.</p>
+
+      <h2>What changes on the web and on a phone</h2>
+      <p>A cartridge game assumed a pad and a television. A browser game assumes a keyboard, a mouse, or two thumbs. The design has to survive all three. That means large touch targets, a layout that can sit in landscape, and a keyboard map that does not fight the browser’s own shortcuts more than necessary. It also means the game loop must stay stable when the tab is resized.</p>
+      <p>Save design changes too. A console save lived on a cart or a memory card. A browser save lives in local storage on that device. The player should be able to close the tab and continue. The publisher should not pretend that save is an online account. These games keep progress on the device and say so.</p>
+      <p>Audio and ads also need restraint. Classic arcade games were loud because the cabinet was loud. A browser tab shares a desk with other work. Mute exists. Ads, when shown, belong between maps or as optional rewarded offers, not on top of a thin page with nothing to play or read. That last point is also why this hub exists as a content site rather than a single sentence and a link.</p>
+
+      <h2>Lessons that still hold</h2>
+      <ol>
+        <li>Teach the verbs in the first fight, not in a wall of text.</li>
+        <li>Make enemy types readable by motion and silhouette.</li>
+        <li>Keep depth movement, because it is the genre’s second skill.</li>
+        <li>Put shops and rewards on the path, not in a disconnected store.</li>
+        <li>Let bosses test a skill the player has already practiced.</li>
+        <li>Respect the device: keyboard, touch, local saves, and a way to mute.</li>
+      </ol>
+      <p>If you want the practical version of those lessons, play <a href="/street-brawler/">Street Brawler</a> and notice how Downtown teaches the street before the later maps add weapons. Then read the <a href="/guides/desktop-android-play.html">desktop and Android play guide</a> for the device side of the same design.</p>
+
+    </article>
+  </div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Street Brawler Hub</h2>
+      <p>Original browser arcade games by Matt Kennedy and Techgration LLC. Play in a desktop browser or on Android. Progress stays on your device.</p>
+    </div>
+    <div>
+      <h2>Play</h2>
+      <ul>
+        <li><a href="/street-brawler/">Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Ring Brawl</a></li>
+        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/devlog.html">Devlog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="https://github.com/mattk311/street-brawler">Game source on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© 2026 Matt Kennedy / Techgration LLC. Street Brawler and Ring Brawl are original games inspired by classic beat-’em-ups. Contact: <a href="mailto:matt.kennedy.dev@gmail.com">matt.kennedy.dev@gmail.com</a>.</p>
+  </div>
+</footer>
+<script src="/js/nav.js"></script>
+</body>
+</html>

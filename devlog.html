@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devlog — Street Brawler & Ring Brawl</title>
+<meta name="description" content="Developer log articles about building Street Brawler and Ring Brawl: Canvas, Android, mode design, and automated tests.">
+<link rel="canonical" href="https://mattk311.github.io/devlog.html">
+<meta property="og:title" content="Devlog — Street Brawler & Ring Brawl">
+<meta property="og:description" content="Developer log articles about building Street Brawler and Ring Brawl: Canvas, Android, mode design, and automated tests.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mattk311.github.io/devlog.html">
+<meta property="og:image" content="https://mattk311.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-2660467078967874">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2660467078967874" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="34" height="34" alt=""> Street Brawler Hub</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li><li><a href="/guides.html">Guides</a></li><li><a href="/devlog.html" aria-current="page">Devlog</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li>
+        <li><a href="/street-brawler/">Play Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Play Ring Brawl</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content">
+
+  <div class="wrap">
+    <section class="hero-copy">
+      <p class="kicker">Developer log</p>
+      <h1>Notes from building the games</h1>
+      <p class="lede">These articles describe real engineering choices behind Street Brawler and Ring Brawl. They are written by the publisher of this site, Matt Kennedy of Techgration LLC, and they stay close to the code that ships in the public game repository.</p>
+      <p>The games are HTML5 Canvas titles hosted on this domain. The source, tests, and Android project live at <a href="https://github.com/mattk311/street-brawler">github.com/mattk311/street-brawler</a>.</p>
+      <p>The three articles below are the current set. The first is about shipping one Canvas game to browsers and Android. The second is about why Ring Brawl needed two modes. The third is about the automated tests that keep both games honest after a shared combat change. Player strategy lives in the guides, not here.</p>
+    </section>
+    <section class="section card-grid">
+      <article class="card">
+        <h2>Bringing retro beat-’em-ups to the browser and Android</h2>
+        <p>The Canvas loop, responsive layout, service workers, Digital Asset Links, and why the Android app now hosts the same web game in a WebView.</p>
+        <a class="more" href="/devlog/browser-android.html">Read the article</a>
+      </article>
+      <article class="card">
+        <h2>Designing Survival and Normal modes for Ring Brawl</h2>
+        <p>How an endless cycling card and a ten-fight Titan Crown tournament ask for different pacing, risk, and recovery.</p>
+        <a class="more" href="/devlog/ring-brawl-modes.html">Read the article</a>
+      </article>
+      <article class="card">
+        <h2>Adding automated tests and CI to browser games</h2>
+        <p>Why game-logic tests catch regressions across both titles, and how GitHub Actions runs those suites on every push.</p>
+        <a class="more" href="/devlog/automated-tests.html">Read the article</a>
+      </article>
+    </section>
+  </div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Street Brawler Hub</h2>
+      <p>Original browser arcade games by Matt Kennedy and Techgration LLC. Play in a desktop browser or on Android. Progress stays on your device.</p>
+    </div>
+    <div>
+      <h2>Play</h2>
+      <ul>
+        <li><a href="/street-brawler/">Street Brawler</a></li>
+        <li><a href="/street-brawler/wrestling/">Ring Brawl</a></li>
+        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/devlog.html">Devlog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="https://github.com/mattk311/street-brawler">Game source on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© 2026 Matt Kennedy / Techgration LLC. Street Brawler and Ring Brawl are original games inspired by classic beat-’em-ups. Contact: <a href="mailto:matt.kennedy.dev@gmail.com">matt.kennedy.dev@gmail.com</a>.</p>
+  </div>
+</footer>
+<script src="/js/nav.js"></script>
+</body>
+</html>
